@@ -1,7 +1,7 @@
 # ~/Biblepix/prog/src/setup/setupInternational.tcl
 # Sourced by setupBuildGUI
 # Authors: Peter Vollmar & Joel Hochreutener, biblepix.vollmar.ch
-# Updated 25mch26 pv
+# Updated 1jan27 pv
 
 source $TwdTools 
 #source $Http
@@ -21,7 +21,7 @@ pack [frame .intBotF -padx $px] -in .internationalF -anchor w -fill none
 #Refresh button 
 button .intRefreshBtn -textvar msg::refresh -bd 2 -activebackground orange -command {
   #testTlsConn
-  listTwdRemote
+  listRemoteTwdFiles
 }
 pack .intRefreshBtn -in .intBotF -side bottom -padx $px -pady 3
 
@@ -39,7 +39,7 @@ pack .intTwdlocalTit -in .intTopF -anchor w -pady 7
 set localLB [listbox .intTwdlocalLB -bg lightgreen -width [expr $tw - $px] -selectmode single -activestyle none -yscrollcommand {.intTwdlocalSB set} -bd 2]
 scrollbar .intTwdlocalSB -command {$localLB yview}
 ##fill listbox
-set twdlist [getTwdLocalList]
+set twdlist [listLocalTwdFiles]
 foreach i [lsort $twdlist] {
   $localLB insert end $i 
 }
@@ -81,6 +81,6 @@ pack .downloadBtn -in .twdremoteF -side right -padx 3
 pack .twdremoteSB .twdremoteLB -in .twdremoteF -side right -fill y
 
 #Fill remote list & try downloading latest
-catch listTwdRemote
+catch listRemoteTwdFiles
 #catch fetchTwdList
 #catch updateTwd TODO Updating prog files should be done somewhere earlier!!!

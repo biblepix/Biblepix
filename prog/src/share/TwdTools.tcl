@@ -1,7 +1,7 @@
 # ~/Biblepix/prog/src/share/TwdTools.tcl
 # Tools to extract & format "The Word" / various listers & randomizers
 # Author: Peter Vollmar & Joel Hochreutener, biblepix.vollmar.ch
-# Updated 1apr26 pv
+# Updated 1jan27 pv
 
 # msgcatInit
 ##initiates msgcat for early warnings, before Setup & before ::msgbox ns is set
@@ -46,8 +46,8 @@ if [catch {package require tdom} err] {
 # listRemoteTwdFiles
 ##fills remote listbox from local file
 ##if local file not there, try downloading
-##called by SetupInternational, ...
-proc listTwdRemote {} {
+##called by Biblepix + SetupInternational
+proc listRemoteTwdFiles {} {
   global os twddir TwdRemoteList heuer
   set space " "
   set lBox .twdremoteLB
@@ -83,11 +83,13 @@ proc listTwdRemote {} {
     set lang [lindex $L 2]
     set name [lindex $L 3]
     set version [lindex $L 4]
+ #   set info [lindex $L 6] - TODO add to local list instead!
     
     append nameline $lang
     append nameline [string repeat $space [expr 22 - [string length $lang]]]
     append nameline $name
     append nameline [string repeat $space [expr 40 - [string length $name]]] 
+ #   append nameline [string repeat $space 20] $info
     
     if {$year == $heuer} {
       append nameline $year [string repeat $space 16]
@@ -110,23 +112,26 @@ proc listTwdRemote {} {
 }
 
 
-	set sortL [lsort $sortlist]
-  $lBox delete 0 end
-  foreach line $sortL {
-    $lBox insert end $line
-  }
 
+  #Update local listBox if Setup running
+#  if ![file exists $lBox] {} else {
+	  set sortL [lsort $sortlist]
+catch {$lBox delete 0 end}
+    foreach line $sortL {
+catch     { $lBox insert end $line}
+    }
+#  }
   #???current URL list to be used by downloadTwdFiles  
   #set ::urlL [lsort $fileL]
  
-} ;#END listTwdRemote
+} ;#END listRemoteTwdFiles
 
 
 #L i s t e n   o h n e   P f a d
 
-# getTwdLocalList
-##called by getRandomTwdFile
-proc getTwdLocalList {} {
+# listLocalTwdFiles
+##called by getRandomTwdFile...
+proc listLocalTwdFiles {} {
   global twddir heuer
   set twdL [glob -nocomplain -tails -directory $twddir *_$heuer.twd]
   return [lsort $twdL]
@@ -169,7 +174,7 @@ proc getRandomTwdFile {{sig 0}} {
     set twdL [getTwdSigList]
   #B) for all others
   } else {
-    set twdL [getTwdLocalList]
+    set twdL [listLocalTwdFiles]
   }
   if {$twdL != ""} {
     set randIndex [expr {int(rand()*[llength $twdL])}]
@@ -185,7 +190,7 @@ proc getRandomFontcolor {} {
   return [lindex $fontcolourL $randIndex]
 }
 
-# updateTwd TODO check if getTwdLocalList is needed here!
+# updateTwd TODO check if listLocalTwdFiles is needed here!
 ##compares local & remote TwdLists
 ##downloads any Twd file if next year available
 ##called by Biblepix & Setup
@@ -241,7 +246,7 @@ puts $downloadName
     
     }
 
-  } ;#END loop
+  } ;#END foreach loop
 
 return
 

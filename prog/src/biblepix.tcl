@@ -4,7 +4,7 @@
 # Projects The Word from "Bible 2.0" on a daily changing backdrop image 
 # OR displays The Word in the terminal OR adds The Word to e-mail signatures
 # Authors: Peter Vollmar, Joel Hochreutener, biblepix.vollmar.ch
-# Updated: 10apr26 pv
+# Updated: 1jan27 pv
 ######################################################################
 
 #Verify location & source Globals
@@ -38,8 +38,15 @@ catch {runHTTP 0}
 #TWD list - this seems too much, only needed in Setup!
 #catch testTlsConn
 
+
+
+
 #für Jahreswechsel:
+#catch updateTwd res
+#return $res
+#puts $res
 catch updateTwd
+
 
 #Set TwdFileName for the 1st time, else run Setup
 if [catch {set twdfile [getRandomTwdFile]}] {
