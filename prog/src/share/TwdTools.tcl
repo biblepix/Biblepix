@@ -86,7 +86,7 @@ proc listRemoteTwdFiles {} {
     set info [lindex $L 6]
     
     if {$info != ""} {
-      set ::versioninf {* Some verses for these Bible editions have not been formatted properly. Please help and contact hs2013@bible2.net}
+      set ::versioninf "* Some verses for $heuer have not been formatted properly. Please help and contact hs2013@bible2.net"
       set inf *
     } else {
       set inf ""
