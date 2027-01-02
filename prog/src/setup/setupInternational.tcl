@@ -25,6 +25,9 @@ button .intRefreshBtn -textvar msg::refresh -bd 2 -activebackground orange -comm
 }
 pack .intRefreshBtn -in .intBotF -side bottom -padx $px -pady 3
 
+label .inf -textvar versioninf 
+pack .inf -in .intBotF -side bottom
+
 ##subframes
 pack [frame .twdremoteTitleF] -in .intBotF -side top -fill x -anchor w -padx $px -pady 5 
 pack [frame .twdremoteF -padx $px] -in .intBotF

@@ -83,13 +83,19 @@ proc listRemoteTwdFiles {} {
     set lang [lindex $L 2]
     set name [lindex $L 3]
     set version [lindex $L 4]
- #   set info [lindex $L 6] - TODO add to local list instead!
+    set info [lindex $L 6]
+    
+    if {$info != ""} {
+      set ::versioninf {* Some verses for these Bible editions have not been formatted properly. Please help and contact hs2013@bible2.net}
+      set inf *
+    } else {
+      set inf ""
+    }
     
     append nameline $lang
     append nameline [string repeat $space [expr 22 - [string length $lang]]]
     append nameline $name
     append nameline [string repeat $space [expr 40 - [string length $name]]] 
- #   append nameline [string repeat $space 20] $info
     
     if {$year == $heuer} {
       append nameline $year [string repeat $space 16]
@@ -97,16 +103,23 @@ proc listRemoteTwdFiles {} {
       append nameline [string repeat $space 5] $year [string repeat $space 15]
     }
 
+
     if {$os == "Linux" && [isBidi $version]} {
       set version [bidi::fixBidi $version]
       ##eliminate LF char
       regsub {[\u000A]} $version {} version
     }
 
-    append nameline $version
+    append nameline $version $space $inf
+    
+#append nameline [string repeat $space [expr 50 - [string length $version]]] $inf
+#append nameline "     $inf"
+
+
+
     lappend sortlist $nameline
 
-    unset nameline
+    unset nameline 
 
   }
 }
